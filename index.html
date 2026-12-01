@@ -304,7 +304,7 @@
             <div style="font-size:38px; margin-bottom:10px;">📲</div>
             <h3>Смета готова к отправке!</h3>
             <p id="modalMsg"></p>
-            <a id="tgLink" href="https://t.me" target="_blank" class="btn-lime full">Написать в Telegram (+7 913 619-19-92)</a>
+            <a id="tgLink" href="https://t.me" target="_blank" class="btn-lime full">Написать в Telegram (@ingorbunov)</a>
             <button class="btn-glass full" style="margin-top:10px;" onclick="closeModalBox()">Вернуться на сайт</button>
         </div>
     </div>
@@ -406,13 +406,16 @@
             document.getElementById("totalCostOut").innerText = "от " + sum.toLocaleString("ru-RU") + " ₽";
         }
 
-        function openEstimateModal() {
+                function openEstimateModal() {
             if (estimateItems.length === 0) { alert("Добавьте хотя бы одну вмятину в смету!"); return; }
             const car = document.getElementById("carModelField").value.trim() || "не указана";
             const summary = "Авто: " + car + " (" + curCarName + "). Позиции: " + estimateItems.map(i => i.title).join("; ") + ". Смета: " + document.getElementById("totalCostOut").innerText + ".";
-            document.getElementById("modalMsg").innerText = summary + " Нажмите кнопку ниже, чтобы отправить расчёт в Telegram (+7 913 619-19-92) и прикрепить фото.";
+            document.getElementById("modalMsg").innerText = summary + " Нажмите кнопку ниже, чтобы отправить расчёт в Telegram и прикрепить фото.";
+            document.getElementById("tgLink").href = "https://t.me/ingorbunov" + encodeURIComponent("Здравствуйте! Хочу оценить удаление вмятин.\n" + summary);
             document.getElementById("modalBox").style.display = "flex";
         }
+
+      
 
         function closeModalBox() { document.getElementById("modalBox").style.display = "none"; }
         function toggleAccordion(btn) { const box = btn.parentElement; box.classList.toggle("open"); btn.querySelector("span").innerText = box.classList.contains("open") ? "−" : "+"; }
