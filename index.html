@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Омская Вмятина — Студия удаления вмятин без покраски (PDR)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contacts-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: start; }
+        .contact-card { background-color: #1c1922; border: 1px solid #2e2938; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+        .phone-link { color: #ffffff; text-decoration: none; font-weight: 800; font-size: 17px; transition: 0.2s; }
+        .phone-link:hover { color: #fb923c; }
+        .social-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .soc-btn { text-align: center; padding: 12px 8px; border-radius: 10px; font-weight: 700; font-size: 13px; text-decoration: none; color: #ffffff; transition: all 0.25s ease; }
+        .soc-btn.tg { background-color: #0284c7; }
+        .soc-btn.vk { background-color: #2563eb; }
+        .soc-btn.wa { background-color: #16a34a; }
+        .soc-btn.tg:hover, .soc-btn.tg:active { background-color: #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.55); transform: translateY(-2px); }
+        .soc-btn.vk:hover, .soc-btn.vk:active { background-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.55); transform: translateY(-2px); }
+        .soc-btn.wa:hover, .soc-btn.wa:active { background-color: #22c55e; box-shadow: 0 0 20px rgba(34, 197, 94, 0.55); transform: translateY(-2px); }
+        .map-nav-btn { transition: all 0.25s ease; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .map-nav-btn:hover, .map-nav-btn:active { background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; border-color: #fb923c; box-shadow: 0 0 20px rgba(249, 115, 22, 0.45); transform: translateY(-2px); }
+        @media (max-width: 850px) { .contacts-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="#" class="brand">
+                <span class="brand-badge">PDR</span>
+                <span class="brand-title">ОМСКАЯ <span>ВМЯТИНА</span></span>
+            </a>
+            <nav class="menu" id="navMenu">
+                <a href="#tech">Преимущества</a>
+                <a href="#calculator">Калькулятор сметы</a>
+                <a href="#cases">Примеры работ</a>
+                <a href="#faq">Вопросы</a>
+                <a href="#address">Контакты</a>
+            </nav>
+            <div class="topbar-right">
+                <span class="loc-pill">📍 Омск, Орджоникидзе, 201</span>
+                <a href="#calculator" class="btn-lime-sm">Калькулятор</a>
+                <button class="burger" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <div class="rating-tag">★★★★★ 5.0 в 2ГИС Омска • 105 отзывов</div>
+                <h1>Удаление вмятин <span>без покраски</span> за 40 минут в Омске</h1>
+                <p class="lead">Ювелирно выправляем кузов после парковочных ударов, града и схода снега. Сохраняем 100% заводского лака — ни один толщиномер не увидит следов ремонта.</p>
+                <div class="hero-cta">
+                    <a href="#calculator" class="btn-lime">Рассчитать стоимость ремонта</a>
+                    <a href="#cases" class="btn-glass">Смотреть примеры</a>
+                </div>
+                <div class="stats-bar">
+                    <div><strong>от 30 мин</strong><span>работа в день обращения</span></div>
+                    <div><strong>до 70%</strong><span>дешевле покраски детали</span></div>
+                    <div><strong>10:00–18:30</strong><span>работаем ежедневно</span></div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hc-top">
+                    <span>Оценка по фото в Telegram</span>
+                    <span class="live-badge">● Онлайн</span>
+                </div>
+                <div class="msg user">Здравствуйте! Задели крыло на парковке, краска не треснула. Сколько стоит убрать?</div>
+                <div class="msg master">Добрый день! Судя по фото, вмятина около 5 см без залома ребра. Выправим за 50 минут без снятия крыла, цена — 2 200 ₽. Ждём на Орджоникидзе, 201!</div>
+                <a href="#calculator" class="btn-teal full">Составить смету онлайн →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="alt-bg">
+        <div class="container">
+            <div class="sec-head">
+                <span class="kicker">ТЕХНОЛОГИЯ PDR • БЕЗ ПОКРАСКИ</span>
+                <h2>Почему PDR выгоднее малярного ремонта</h2>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-card" style="cursor:pointer;" onclick="selectBento(this)">
+                    <div class="bento-num">01</div>
+                    <div class="bento-icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <h3>100% заводской окрас</h3>
+                    <p>Деталь не шпаклюется и не перекрашивается — автомобиль не попадает в базы расчётов ДТП и не теряет в цене при продаже.</p>
+                    <div class="bento-metric"><span>Сохранение цены авто:</span><strong>до +150 000 ₽</strong></div>
+                </div>
+                <div class="bento-card featured" style="cursor:pointer;" onclick="selectBento(this)">
+                    <div class="bento-num">02</div>
+                    <div class="bento-icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                    <h3>Ремонт в день обращения</h3>
+                    <p>Не нужно оставлять машину в малярном цехе на 4–5 дней — вы забираете полностью готовый автомобиль уже через пару часов.</p>
+                    <div class="bento-metric"><span>Среднее время в боксе:</span><strong>от 40 минут</strong></div>
+                </div>
+                <div class="bento-card" style="cursor:pointer;" onclick="selectBento(this)">
+                    <div class="bento-num">03</div>
+                    <div class="bento-icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                    <h3>Ювелирная точность</h3>
+                    <p>Работаем профессиональными немецкими крючками и клеевыми системами под контролем теневой LED-лампы без разбора салона.</p>
+                    <div class="bento-metric"><span>Проверка толщиномером:</span><strong>0 микрон разницы</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="calculator" class="section">
+        <div class="container">
+            <div class="sec-head">
+                <span class="kicker">УМНЫЙ КАЛЬКУЛЯТОР СТОИМОСТИ</span>
+                <h2>Настройте параметры и соберите смету ремонта</h2>
+            </div>
+
+            <div class="calc-grid">
+                <div class="calc-builder">
+                    <div class="builder-card">
+                        <div class="step-label">Шаг 1. Класс вашего автомобиля:</div>
+                        <div class="pill-row" id="carClassRow">
+                            <button class="s-pill car-pill active" data-cmult="1" data-cname="Седан / Хэтчбек" onclick="pickCarType(this)">🚗 Седан / Хэтчбек</button>
+                            <button class="s-pill car-pill" data-cmult="1.15" data-cname="Кроссовер" onclick="pickCarType(this)">🚙 Кроссовер (+15%)</button>
+                            <button class="s-pill car-pill" data-cmult="1.3" data-cname="Внедорожник / Минивэн" onclick="pickCarType(this)">🚐 Внедорожник (+30%)</button>
+                        </div>
+
+                        <div class="step-label">Шаг 2. Нажмите на повреждённую деталь на схеме:</div>
+                        <svg id="carSvg" viewBox="0 0 600 230" class="car-svg">
+                            <path id="carBodyBg" d="M55,150 L75,110 L165,100 L245,50 L415,50 L495,100 L545,115 L555,150 L520,160 L80,160 Z" fill="#1e2d36" stroke="#334155" stroke-width="2"/>
+                            <path id="svgHood" class="svg-part" data-name="Капот" data-price="2200" onclick="pickSvgPart(this)" d="M75,110 L165,100 L175,130 L68,135 Z"/>
+                            <text id="lblHood" x="115" y="123" class="svg-label">Капот</text>
+                            <path id="svgFender" class="svg-part" data-name="Переднее крыло" data-price="1600" onclick="pickSvgPart(this)" d="M165,100 L220,100 L220,153 L175,153 L175,130 Z"/>
+                            <text id="lblFender" x="197" y="130" class="svg-label">Крыло</text>
+                            <path id="svgDoor" class="svg-part active-part" data-name="Дверь" data-price="1500" onclick="pickSvgPart(this)" d="M225,100 L375,100 L375,153 L225,153 Z"/>
+                            <text id="lblDoor" x="300" y="131" class="svg-label">Дверь</text>
+                            <path id="svgRoof" class="svg-part" data-name="Крыша / Стойка" data-price="2600" onclick="pickSvgPart(this)" d="M245,50 L415,50 L435,93 L225,93 Z"/>
+                            <text id="lblRoof" x="330" y="77" class="svg-label">Крыша / Стойка</text>
+                            <path id="svgTrunk" class="svg-part" data-name="Заднее крыло / Багажник" data-price="1800" onclick="pickSvgPart(this)" d="M380,100 L495,100 L545,115 L540,150 L380,153 Z"/>
+                            <text id="lblTrunk" x="455" y="130" class="svg-label">Багажник</text>
+                            <circle id="wheelF1" cx="145" cy="160" r="30" fill="#090e11" stroke="#f97316" stroke-width="3"/>
+                            <circle id="wheelF2" cx="145" cy="160" r="14" fill="#1e293b"/>
+                            <circle id="wheelR1" cx="465" cy="160" r="30" fill="#090e11" stroke="#f97316" stroke-width="3"/>
+                            <circle id="wheelR2" cx="465" cy="160" r="14" fill="#1e293b"/>
+                        </svg>
+
+                        <div class="step-label">Шаг 3. Размер и количество вмятин на этой детали:</div>
+                        <div class="pill-row">
+                            <button class="s-pill size-pill active" data-mult="1" data-time="35" data-label="До 3 см (с монету)" onclick="pickSize(this)">🪙 До 3 см</button>
+                            <button class="s-pill size-pill" data-mult="1.7" data-time="70" data-label="3–10 см (с ладонь)" onclick="pickSize(this)">✋ 3–10 см</button>
+                            <button class="s-pill size-pill" data-mult="2.7" data-time="150" data-label="Более 10 см (крупная)" onclick="pickSize(this)">📏 Более 10 см</button>
+                        </div>
+
+                        <div class="pill-row" style="grid-template-columns: repeat(3, 1fr);">
+                            <button class="s-pill qty-pill active" data-qty="1" onclick="pickQty(this)">1 вмятина</button>
+                            <button class="s-pill qty-pill" data-qty="2" onclick="pickQty(this)">2 вмятины (-10%)</button>
+                            <button class="s-pill qty-pill" data-qty="3" onclick="pickQty(this)">3+ / Град (-20%)</button>
+                        </div>
+
+                        <div class="step-label">Шаг 4. Дополнительные условия и допы:</div>
+                        <div class="checks-grid">
+                            <label class="chk-box"><input type="checkbox" id="ribFlag" onchange="calcSingle()"><span>На ребре жёсткости (+30%)</span></label>
+                            <label class="chk-box"><input type="checkbox" id="aluFlag" onchange="calcSingle()"><span>Алюминиевая деталь (+25%)</span></label>
+                            <label class="chk-box"><input type="checkbox" id="trimFlag" onchange="calcSingle()"><span>Снятие/установка обшивки (+500 ₽)</span></label>
+                            <label class="chk-box"><input type="checkbox" id="polishFlag" onchange="calcSingle()"><span>Локальная полировка царапины (+800 ₽)</span></label>
+                        </div>
+
+                        <div class="current-preview">
+                            <div>
+                                <span style="color:#94a3b8; font-size:13px;">Выбранная позиция:</span>
+                                <strong id="previewTitle" style="display:block; font-size:16px;">Дверь • До 3 см (1 шт.)</strong>
+                            </div>
+                            <div class="preview-right">
+                                <span class="preview-cost" id="previewPrice">1 500 ₽</span>
+                                <button class="btn-teal-sm" onclick="addToEstimate()">+ Добавить в смету</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-panel">
+                    <div class="rec-header">
+                        <span>Ваша смета ремонта</span>
+                        <span class="rec-badge" id="itemsBadge">1 поз.</span>
+                    </div>
+                    <div style="font-size:13px; color:#a8a29e; margin-bottom:10px;">Авто: <strong id="carClassOut" style="color:#fff;">Седан / Хэтчбек</strong></div>
+                    <div id="estimateList" class="est-list"></div>
+                    <div class="discount-banner" id="comboDiscount" style="display:none;">
+                        🎉 Применена скидка <strong>15%</strong> за ремонт 2 и более деталей!
+                    </div>
+                    <div class="rec-summary">
+                        <div class="rec-line"><span>Ориентировочное время:</span><strong id="totalTimeOut">~35 мин</strong></div>
+                        <div class="rec-total-row">
+                            <span>Итого к расчёту:</span>
+                            <div class="rec-final" id="totalCostOut">от 1 500 ₽</div>
+                        </div>
+                    </div>
+                    <input type="text" id="carModelField" class="dark-input" placeholder="Марка и модель авто (напр. Toyota Camry)">
+                    <button class="btn-lime full" onclick="openEstimateModal()">Отправить смету и фото в Telegram</button>
+                    <p class="rec-note">Мастер уточнит цену по фото за 5 минут. Оценка бесплатна.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cases" class="alt-bg">
+        <div class="container">
+            <div class="sec-head">
+                <span class="kicker">ПОРТФОЛИО СТУДИИ</span>
+                <h2>Реальные примеры ремонта</h2>
+            </div>
+            <div class="cards-3">
+                <div class="case-box">
+                    <span class="c-tag">Парковочный удар</span>
+                    <h4>Toyota Camry — передняя дверь</h4>
+                    <p>Острый залом на ребре жёсткости. Выправили крючками без разбора за 1 час.</p>
+                    <div class="c-foot"><span>Время: 1 ч.</span><strong>2 500 ₽</strong></div>
+                </div>
+                <div class="case-box">
+                    <span class="c-tag">Сход снега</span>
+                    <h4>Volkswagen Tiguan — крыша</h4>
+                    <p>Плавная вмятина диаметром 18 см. Восстановили клеевой системой и отполировали.</p>
+                    <div class="c-foot"><span>Время: 3 ч.</span><strong>5 500 ₽</strong></div>
+                </div>
+                <div class="case-box">
+                    <span class="c-tag">Алюминий</span>
+                    <h4>Lexus RX — переднее крыло</h4>
+                    <p>Ювелирная вытяжка с локальным прогревом. Заводской перламутр сохранён.</p>
+                    <div class="c-foot"><span>Время: 1.5 ч.</span><strong>3 200 ₽</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="faq" class="section" style="padding: 55px 0;">
+        <div class="container">
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <span class="kicker" style="margin-bottom:4px;">ЧАСТЫЕ ВОПРОСЫ</span>
+                    <h3 style="font-size:22px; margin-bottom:16px; color:#fafaf9;">Ответы мастера</h3>
+
+                    <div class="faq-item" style="margin-bottom:10px; background:#121015;">
+                        <button type="button" class="faq-q" style="padding:14px 16px; font-size:14.5px;" onclick="toggleAccordion(this)">Можно ли убрать вмятину, если краска поцарапана? <span>+</span></button>
+                        <div class="faq-a" style="padding:0 16px 14px; font-size:13.5px;">Если лак не лопнул до металла, вмятину уберём без покраски, а лёгкую царапину заполируем.</div>
+                    </div>
+
+                    <div class="faq-item" style="margin-bottom:10px; background:#121015;">
+                        <button type="button" class="faq-q" style="padding:14px 16px; font-size:14.5px;" onclick="toggleAccordion(this)">Как сделать правильное фото для оценки? <span>+</span></button>
+                        <div class="faq-a" style="padding:0 16px 14px; font-size:13.5px;">Сфотографируйте повреждение сбоку под углом 45°, чтобы было видно искажение блика на кузове.</div>
+                    </div>
+
+                    <div class="faq-item" style="margin-bottom:0; background:#121015;">
+                        <button type="button" class="faq-q" style="padding:14px 16px; font-size:14.5px;" onclick="toggleAccordion(this)">Вернётся ли вмятина обратно на морозе? <span>+</span></button>
+                        <div class="faq-a" style="padding:0 16px 14px; font-size:13.5px;">Нет. При технологии PDR снимается напряжение металла, поэтому деталь навсегда сохраняет форму.</div>
+                    </div>
+                </div>
+
+                <div id="address" class="contact-card">
+                    <span class="kicker" style="margin-bottom:4px;">КОНТАКТЫ В ОМСКЕ</span>
+                    <h3 style="font-size:22px; margin-bottom:16px; color:#fafaf9;">Омская <span>Вмятина</span></h3>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; font-size:13.5px;">
+                        <div style="background:#121015; padding:12px; border-radius:12px; border:1px solid #2e2938;">
+                            <strong style="color:#fbbf24; display:block; margin-bottom:2px;">📍 Адрес:</strong>
+                            <span style="color:#e7e5e4;">ул. Орджоникидзе, 201 (3 этаж)</span>
+                        </div>
+                        <div style="background:#121015; padding:12px; border-radius:12px; border:1px solid #2e2938;">
+                            <strong style="color:#fbbf24; display:block; margin-bottom:2px;">🕒 График:</strong>
+                            <span style="color:#e7e5e4;">Ежедневно 10:00 – 18:30</span>
+                        </div>
+                    </div>
+
+                    <div style="background:#121015; padding:12px 16px; border-radius:12px; border:1px solid #2e2938; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span style="color:#a8a29e; font-size:13px;">Телефон для записи:</span>
+                        <a href="tel:+79136191992" class="phone-link">+7 (913) 619-19-92</a>
+                    </div>
+
+                    <div class="social-btns" style="margin-bottom:12px;">
+                        <a href="https://t.me/ingorbunov" target="_blank" class="soc-btn tg">Telegram</a>
+                        <a href="https://vk.ru/omsk.dent" target="_blank" class="soc-btn vk">ВКонтакте</a>
+                        <a href="https://wa.me" target="_blank" class="soc-btn wa">WhatsApp</a>
+                    </div>
+
+                                                   <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <a href="https://go.2gis.com/7Z3JS" target="_blank" class="btn-glass map-nav-btn" style="padding:11px; font-size:13px;">🗺 Открыть в 2ГИС</a>
+                        <a href="https://yandex.ru/maps/-/CXsLiBK9" target="_blank" class="btn-glass map-nav-btn" style="padding:11px; font-size:13px;">🧭 Яндекс.Карты</a>
+                    </div>
+    
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="padding: 20px 0;">
+        <div class="container footer-inner">
+            <div style="color:#a8a29e; font-size:13px;">© 2026 «Омская вмятина» • Удаление вмятин без покраски (PDR)</div>
+            <div style="color:#64748b; font-size:13px;">г. Омск, ул. Орджоникидзе, 201</div>
+        </div>
+    </footer>
+
+    <div class="modal-wrap" id="modalBox">
+        <div class="modal-window">
+            <div style="font-size:38px; margin-bottom:10px;">📲</div>
+            <h3>Смета готова к отправке!</h3>
+            <p id="modalMsg"></p>
+            <a id="tgLink" href="https://t.me" target="_blank" class="btn-lime full">Написать в Telegram (+7 913 619-19-92)</a>
+            <button class="btn-glass full" style="margin-top:10px;" onclick="closeModalBox()">Вернуться на сайт</button>
+        </div>
+    </div>
+
+    <script>
+        let curCarMult = 1, curCarName = "Седан / Хэтчбек", curBase = 1500, curPart = "Дверь", curMult = 1, curSizeLabel = "До 3 см (с монету)", curMinutes = 35, curQty = 1;
+        let estimateItems = [{ title: "Дверь • До 3 см (1 шт.)", price: 1500, mins: 35 }];
+
+        function toggleMenu() { document.getElementById("navMenu").classList.toggle("open"); }
+        function selectBento(card) { document.querySelectorAll(".bento-card").forEach(c => c.classList.remove("featured")); card.classList.add("featured"); }
+
+        function pickCarType(btn) {
+            document.querySelectorAll(".car-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            curCarMult = Number(btn.getAttribute("data-cmult"));
+            curCarName = btn.getAttribute("data-cname");
+            document.getElementById("carClassOut").innerText = curCarName;
+            const shapes = {
+                "Седан / Хэтчбек": { body: "M55,150 L75,110 L165,100 L245,50 L415,50 L495,100 L545,115 L555,150 L520,160 L80,160 Z", hood: "M75,110 L165,100 L175,130 L68,135 Z", fender: "M165,100 L220,100 L220,153 L175,153 L175,130 Z", door: "M225,100 L375,100 L375,153 L225,153 Z", roof: "M245,50 L415,50 L435,93 L225,93 Z", trunk: "M380,100 L495,100 L545,115 L540,150 L380,153 Z", r: 30, y: 160 },
+                "Кроссовер": { body: "M55,145 L75,98 L175,90 L240,40 L470,40 L535,95 L550,145 L515,155 L85,155 Z", hood: "M75,98 L175,90 L180,125 L68,130 Z", fender: "M175,90 L225,90 L225,148 L180,148 L180,125 Z", door: "M230,90 L385,90 L385,148 L230,148 Z", roof: "M240,40 L470,40 L485,84 L225,84 Z", trunk: "M390,90 L530,90 L545,145 L390,148 Z", r: 34, y: 158 },
+                "Внедорожник / Минивэн": { body: "M55,140 L70,88 L185,82 L225,28 L525,28 L545,88 L550,140 L515,150 L85,150 Z", hood: "M70,88 L185,82 L188,118 L64,122 Z", fender: "M185,82 L230,82 L230,142 L188,142 L188,118 Z", door: "M235,82 L395,82 L395,142 L235,142 Z", roof: "M225,28 L525,28 L532,76 L220,76 Z", trunk: "M400,82 L540,82 L545,140 L400,142 Z", r: 37, y: 155 }
+            };
+            const s = shapes[curCarName];
+            if (s) {
+                document.getElementById("carBodyBg").setAttribute("d", s.body);
+                document.getElementById("svgHood").setAttribute("d", s.hood);
+                document.getElementById("svgFender").setAttribute("d", s.fender);
+                document.getElementById("svgDoor").setAttribute("d", s.door);
+                document.getElementById("svgRoof").setAttribute("d", s.roof);
+                document.getElementById("svgTrunk").setAttribute("d", s.trunk);
+                ["wheelF1", "wheelR1"].forEach(id => { document.getElementById(id).setAttribute("r", s.r); document.getElementById(id).setAttribute("cy", s.y); });
+                ["wheelF2", "wheelR2"].forEach(id => document.getElementById(id).setAttribute("cy", s.y));
+            }
+            calcSingle();
+        }
+
+        function pickSvgPart(el) { document.querySelectorAll(".svg-part").forEach(p => p.classList.remove("active-part")); el.classList.add("active-part"); curBase = Number(el.getAttribute("data-price")); curPart = el.getAttribute("data-name"); calcSingle(); }
+        function pickSize(btn) { document.querySelectorAll(".size-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); curMult = Number(btn.getAttribute("data-mult")); curSizeLabel = btn.getAttribute("data-label"); curMinutes = Number(btn.getAttribute("data-time")); calcSingle(); }
+        function pickQty(btn) { document.querySelectorAll(".qty-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); curQty = Number(btn.getAttribute("data-qty")); calcSingle(); }
+
+        function getCurrentCalc() {
+            let cost = curBase * curMult * curCarMult * (curQty === 2 ? 1.8 : (curQty === 3 ? 2.4 : 1));
+            let extra = [];
+            if (document.getElementById("ribFlag").checked) { cost *= 1.3; extra.push("ребро"); }
+            if (document.getElementById("aluFlag").checked) { cost *= 1.25; extra.push("алюминий"); }
+            if (document.getElementById("trimFlag").checked) { cost += 500; extra.push("обшивка"); }
+            if (document.getElementById("polishFlag").checked) { cost += 800; extra.push("полировка"); }
+            cost = Math.round(cost / 100) * 100;
+            let qtyText = curQty === 2 ? "2 шт." : (curQty === 3 ? "3+ шт./град" : "1 шт.");
+            return { title: curPart + " • " + curSizeLabel + " • " + qtyText + (extra.length ? " (" + extra.join(", ") + ")" : ""), price: cost, mins: curMinutes * curQty };
+        }
+
+        function calcSingle() {
+            const item = getCurrentCalc();
+            document.getElementById("previewTitle").innerText = item.title;
+            document.getElementById("previewPrice").innerText = item.price.toLocaleString("ru-RU") + " ₽";
+            if (estimateItems.length === 1) { estimateItems.splice(0, 1, item); renderEstimate(); }
+        }
+
+        function addToEstimate() { estimateItems.push(getCurrentCalc()); renderEstimate(); }
+        function removeFromEstimate(idx) { estimateItems.splice(idx, 1); renderEstimate(); }
+
+        function renderEstimate() {
+            const listBox = document.getElementById("estimateList");
+            listBox.innerHTML = "";
+            document.getElementById("itemsBadge").innerText = estimateItems.length + " поз.";
+            if (estimateItems.length === 0) {
+                const empty = document.createElement("p");
+                empty.style.cssText = "color:#94a3b8; font-size:13px; text-align:center; padding:10px;";
+                empty.innerText = "Смета пуста.";
+                listBox.appendChild(empty);
+                document.getElementById("totalCostOut").innerText = "0 ₽";
+                document.getElementById("totalTimeOut").innerText = "0 мин";
+                document.getElementById("comboDiscount").style.display = "none";
+                return;
+            }
+            estimateItems.forEach((it, idx) => {
+                const row = document.createElement("div");
+                row.className = "est-item";
+                const nameSpan = document.createElement("span");
+                nameSpan.innerText = it.title;
+                const rightDiv = document.createElement("div");
+                const priceStrong = document.createElement("strong");
+                priceStrong.innerText = it.price.toLocaleString("ru-RU") + " ₽";
+                const delBtn = document.createElement("button");
+                delBtn.className = "est-del";
+                delBtn.innerText = "✕";
+                delBtn.onclick = function() { removeFromEstimate(idx); };
+                rightDiv.appendChild(priceStrong);
+                rightDiv.appendChild(delBtn);
+                row.appendChild(nameSpan);
+                row.appendChild(rightDiv);
+                listBox.appendChild(row);
+            });
+            let sum = estimateItems.reduce((acc, x) => acc + x.price, 0);
+            let mins = estimateItems.reduce((acc, x) => acc + x.mins, 0);
+            if (estimateItems.length >= 2) { sum = Math.round((sum * 0.85) / 100) * 100; document.getElementById("comboDiscount").style.display = "block"; } else { document.getElementById("comboDiscount").style.display = "none"; }
+            document.getElementById("totalTimeOut").innerText = mins >= 60 ? "~" + (mins / 60).toFixed(1) + " ч." : "~" + mins + " мин";
+            document.getElementById("totalCostOut").innerText = "от " + sum.toLocaleString("ru-RU") + " ₽";
+        }
+
+        function openEstimateModal() {
+            if (estimateItems.length === 0) { alert("Добавьте хотя бы одну вмятину в смету!"); return; }
+            const car = document.getElementById("carModelField").value.trim() || "не указана";
+            const summary = "Авто: " + car + " (" + curCarName + "). Позиции: " + estimateItems.map(i => i.title).join("; ") + ". Смета: " + document.getElementById("totalCostOut").innerText + ".";
+            document.getElementById("modalMsg").innerText = summary + " Нажмите кнопку ниже, чтобы отправить расчёт в Telegram (+7 913 619-19-92) и прикрепить фото.";
+            document.getElementById("modalBox").style.display = "flex";
+        }
+
+        function closeModalBox() { document.getElementById("modalBox").style.display = "none"; }
+        function toggleAccordion(btn) { const box = btn.parentElement; box.classList.toggle("open"); btn.querySelector("span").innerText = box.classList.contains("open") ? "−" : "+"; }
+
+        calcSingle(); renderEstimate();
+    </script>
+</body>
+</html>
